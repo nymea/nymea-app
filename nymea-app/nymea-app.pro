@@ -266,7 +266,11 @@ ubports: {
     DEFINES += UBPORTS
 
     CONFIG += link_pkgconfig
-    PKGCONFIG += lomiri-connectivity-qt1
+    greaterThan(QT_MAJOR_VERSION, 5) {
+        PKGCONFIG += lomiri-connectivity-qt6
+    } else {
+        PKGCONFIG += lomiri-connectivity-qt1
+    }
 
     HEADERS += platformintegration/ubports/pushclient.h \
                platformintegration/ubports/platformhelperubports.h \

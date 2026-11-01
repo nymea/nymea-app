@@ -1,3 +1,31 @@
 To build a ubuntu package (dpkg), link the debian folder to the
 top level of the repository and run dpkg-buildpackage or your
 favorite wrapper on it.
+
+## Ubuntu Touch click package
+
+The legacy Qt 5 package targets Ubuntu SDK 20.04. Build it with:
+
+```sh
+clickable build --config packaging/ubuntu/click/clickable.yaml --arch arm64
+```
+
+For Ubuntu Touch 24.04-2.x with Qt 6, use the separate configuration:
+
+```sh
+clickable build --config packaging/ubuntu/click/clickable-24.04-2.x.yaml --arch arm64
+```
+
+The Qt 6 configuration supports Clickable target architectures `arm64`, `armhf`,
+and `amd64`. It invokes `${ARCH_TRIPLET}-qmake6` directly because Clickable's
+QMake builder uses the Qt 5 cross-compilation QMake executable.
+
+UBports ships Qt 6.10 for 24.04-2.x, but provides no QtCharts, QtConnectivity
+(Bluetooth/NFC) or QtWebView packages for it; Ubuntu's 6.4 packages are not
+ABI-compatible. The configuration therefore builds these modules from source in
+`image_setup` (version `QT6_MODULES_VERSION`, keep it in sync with the UBports
+Qt version) and bundles them in the click. The first build takes several minutes
+for this; the resulting image is cached afterwards.
+
+The AppArmor `policy_version` is filled in by Clickable for the selected
+framework (`@APPARMOR_POLICY@`).

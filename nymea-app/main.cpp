@@ -82,9 +82,21 @@ int main(int argc, char *argv[])
 #ifdef Q_OS_MACOS
     qputenv("QT_WEBVIEW_PLUGIN", "native");
 #endif
+#if defined(UBPORTS) && QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    // The QtWebView WebEngine backend is loaded as a plugin and needs shared GL contexts
+    QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
+#endif
     QApplication application(argc, argv);
     application.setApplicationName(APPLICATION_NAME);
     application.setOrganizationName(ORGANISATION_NAME);
+
+#if defined(UBPORTS) && QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    // Click packages bundle Qt plugins in lib/<arch-triplet>/ relative to the click root
+    const QDir clickLibDir(QCoreApplication::applicationDirPath() + "/../../lib");
+    for (const QString &triplet : clickLibDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+        QCoreApplication::addLibraryPath(clickLibDir.absoluteFilePath(triplet));
+    }
+#endif
 
     QCommandLineParser parser;
     parser.addHelpOption();

@@ -16,5 +16,5 @@
     },
     "version": "1.8.14",
     "maintainer": "chargebyte austria GmbH <contact@nymea.io>",
-    "framework" : "ubuntu-sdk-20.04"
+    "framework" : "@CLICK_FRAMEWORK@"
 }
