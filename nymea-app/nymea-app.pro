@@ -14,32 +14,37 @@ INCLUDEPATH += $$top_srcdir/libnymea-app \
                $$top_srcdir/experiences/airconditioning \
                $$top_srcdir/experiences/evdash \
                $$top_srcdir/experiences/rfid \
-               $$top_srcdir/experiences/ngw
+               $$top_srcdir/experiences/ngw \
+               $$top_srcdir/experiences/timekey
 
 linux:!android:LIBS += -L$$top_builddir/libnymea-app/ -lnymea-app \
                        -L$$top_builddir/experiences/airconditioning -lnymea-app-airconditioning \
                        -L$$top_builddir/experiences/evdash -lnymea-app-evdash \
                        -L$$top_builddir/experiences/rfid -lnymea-app-rfid \
-                       -L$$top_builddir/experiences/ngw -lnymea-app-ngw
+                       -L$$top_builddir/experiences/ngw -lnymea-app-ngw \
+                       -L$$top_builddir/experiences/timekey -lnymea-app-timekey
 
 macx:LIBS += -L$$top_builddir/libnymea-app/ -lnymea-app \
              -L$$top_builddir/experiences/airconditioning -lnymea-app-airconditioning \
              -L$$top_builddir/experiences/evdash -lnymea-app-evdash \
              -L$$top_builddir/experiences/rfid -lnymea-app-rfid \
-             -L$$top_builddir/experiences/ngw -lnymea-app-ngw
+             -L$$top_builddir/experiences/ngw -lnymea-app-ngw \
+             -L$$top_builddir/experiences/timekey -lnymea-app-timekey
 
 
 win32:Debug:LIBS += -L$$top_builddir/libnymea-app/debug -lnymea-app \
                     -L$$top_builddir/experiences/airconditioning/debug -lnymea-app-airconditioning \
                     -L$$top_builddir/experiences/evdash/debug -lnymea-app-evdash \
                     -L$$top_builddir/experiences/rfid/debug -lnymea-app-rfid \
-                    -L$$top_builddir/experiences/ngw/debug -lnymea-app-ngw
+                    -L$$top_builddir/experiences/ngw/debug -lnymea-app-ngw \
+                    -L$$top_builddir/experiences/timekey/debug -lnymea-app-timekey
 
 win32:Release:LIBS += -L$$top_builddir/libnymea-app/release -lnymea-app \
                       -L$$top_builddir/experiences/airconditioning/release -lnymea-app-airconditioning \
                       -L$$top_builddir/experiences/evdash/release -lnymea-app-evdash \
                       -L$$top_builddir/experiences/rfid/release -lnymea-app-rfid \
-                      -L$$top_builddir/experiences/ngw/release -lnymea-app-ngw
+                      -L$$top_builddir/experiences/ngw/release -lnymea-app-ngw \
+                      -L$$top_builddir/experiences/timekey/release -lnymea-app-timekey
 
 win32:CXX_FLAGS += /w
 
@@ -49,13 +54,15 @@ linux:!android:PRE_TARGETDEPS += $$top_builddir/libnymea-app/libnymea-app.a \
                                  $$top_builddir/experiences/airconditioning/libnymea-app-airconditioning.a \
                                  $$top_builddir/experiences/evdash/libnymea-app-evdash.a \
                                  $$top_builddir/experiences/rfid/libnymea-app-rfid.a \
-                                 $$top_builddir/experiences/ngw/libnymea-app-ngw.a
+                                 $$top_builddir/experiences/ngw/libnymea-app-ngw.a \
+                                 $$top_builddir/experiences/timekey/libnymea-app-timekey.a
 
 macx:PRE_TARGETDEPS += $$top_builddir/libnymea-app/libnymea-app.a \
                        $$top_builddir/experiences/airconditioning/libnymea-app-airconditioning.a \
                        $$top_builddir/experiences/evdash/libnymea-app-evdash.a \
                        $$top_builddir/experiences/rfid/libnymea-app-rfid.a \
-                       $$top_builddir/experiences/ngw/libnymea-app-ngw.a
+                       $$top_builddir/experiences/ngw/libnymea-app-ngw.a \
+                       $$top_builddir/experiences/timekey/libnymea-app-timekey.a
 
 HEADERS += \
     configuredhostsmodel.h \
@@ -131,12 +138,14 @@ android {
     EVDASH_LIBS += -L$${top_builddir}/experiences/evdash/$${ANDROID_TARGET_ARCH}
     RFID_LIBS += -L$${top_builddir}/experiences/rfid/$${ANDROID_TARGET_ARCH}
     NGW_LIBS += -L$${top_builddir}/experiences/ngw/$${ANDROID_TARGET_ARCH}
+    TIMEKEY_LIBS += -L$${top_builddir}/experiences/timekey/$${ANDROID_TARGET_ARCH}
 
     LIBS += $${CORE_LIBS} -lnymea-app_$${ANDROID_TARGET_ARCH} \
             $${AIRCONDITIONING_LIBS} -lnymea-app-airconditioning_$${ANDROID_TARGET_ARCH} \
             $${EVDASH_LIBS} -lnymea-app-evdash_$${ANDROID_TARGET_ARCH} \
             $${RFID_LIBS} -lnymea-app-rfid_$${ANDROID_TARGET_ARCH} \
-            $${NGW_LIBS} -lnymea-app-ngw_$${ANDROID_TARGET_ARCH}
+            $${NGW_LIBS} -lnymea-app-ngw_$${ANDROID_TARGET_ARCH} \
+            $${TIMEKEY_LIBS} -lnymea-app-timekey_$${ANDROID_TARGET_ARCH}
 
     versioninfo.files = ../version.txt
     versioninfo.path = /
@@ -226,13 +235,15 @@ ios: {
             -L$$top_builddir/experiences/airconditioning -lnymea-app-airconditioning \
             -L$$top_builddir/experiences/evdash -lnymea-app-evdash \
             -L$$top_builddir/experiences/rfid -lnymea-app-rfid \
-            -L$$top_builddir/experiences/ngw -lnymea-app-ngw
+            -L$$top_builddir/experiences/ngw -lnymea-app-ngw \
+            -L$$top_builddir/experiences/timekey -lnymea-app-timekey
 
     PRE_TARGETDEPS += $$top_builddir/libnymea-app/libnymea-app.a \
         $$top_builddir/experiences/airconditioning/libnymea-app-airconditioning.a \
         $$top_builddir/experiences/evdash/libnymea-app-evdash.a \
         $$top_builddir/experiences/rfid/libnymea-app-rfid.a \
-        $$top_builddir/experiences/ngw/libnymea-app-ngw.a
+        $$top_builddir/experiences/ngw/libnymea-app-ngw.a \
+        $$top_builddir/experiences/timekey/libnymea-app-timekey.a
 
     # Configure generated xcode project to have our bundle id
     QMAKE_TARGET_BUNDLE_PREFIX=$${IOS_BUNDLE_PREFIX}

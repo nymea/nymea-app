@@ -334,6 +334,7 @@
         <file>ui/system/RfidSettingsPage.qml</file>
         <file>ui/system/RfidManagerSettingsPage.qml</file>
         <file>ui/system/NgwSettingsPage.qml</file>
+        <file>ui/system/TimekeySettingsPage.qml</file>
         <file>ui/components/UsernameTextField.qml</file>
         <file>ui/system/BackupSettingsPage.qml</file>
         <file>ui/devicepages/EvChargerDcThingPage.qml</file>
