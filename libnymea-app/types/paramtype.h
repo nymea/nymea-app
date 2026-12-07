@@ -48,6 +48,7 @@ class ParamType : public QObject
     Q_PROPERTY(Types::Unit unit READ unit CONSTANT)
     Q_PROPERTY(QVariantList allowedValues READ allowedValues CONSTANT)
     Q_PROPERTY(bool readOnly READ readOnly CONSTANT)
+    Q_PROPERTY(QUuid stateTypeId READ stateTypeId CONSTANT)
 
 public:
     ParamType(QObject *parent = nullptr);
@@ -92,6 +93,9 @@ public:
     bool readOnly() const;
     void setReadOnly(const bool &readOnly);
 
+    QUuid stateTypeId() const;
+    void setStateTypeId(const QUuid &stateTypeId);
+
 private:
     QUuid m_id;
     QString m_name;
@@ -106,6 +110,7 @@ private:
     Types::Unit m_unit;
     QVariantList m_allowedValues;
     bool m_readOnly;
+    QUuid m_stateTypeId;
 };
 
 #endif // PARAMTYPE_H

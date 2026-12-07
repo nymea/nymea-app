@@ -167,3 +167,13 @@ void ParamType::setReadOnly(const bool &readOnly)
 {
     m_readOnly = readOnly;
 }
+
+QUuid ParamType::stateTypeId() const
+{
+    return m_stateTypeId;
+}
+
+void ParamType::setStateTypeId(const QUuid &stateTypeId)
+{
+    m_stateTypeId = stateTypeId;
+}

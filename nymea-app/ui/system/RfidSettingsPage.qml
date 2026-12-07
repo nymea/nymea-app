@@ -161,6 +161,15 @@ SettingsPageBase {
         case RfidManager.RfidErrorEnrollmentNotFound:
             text = qsTr("The RFID tag scan is no longer active.")
             break
+        case RfidManager.RfidErrorChargerOccupied:
+            text = qsTr("Unplug the charger before scanning an RFID tag.")
+            break
+        case RfidManager.RfidErrorChargerStateUnavailable:
+            text = qsTr("The charger state is unavailable. Please try again when it reconnects.")
+            break
+        case RfidManager.RfidErrorEnrollmentUnavailable:
+            text = qsTr("RFID enrollment is unavailable on this charger.")
+            break
         default:
             text = qsTr("The RFID tag request could not be completed. (Error code: %1)").arg(error)
             break
@@ -235,6 +244,25 @@ SettingsPageBase {
             return true
 
         return userInfo.thingAllowed(chargerThing.id)
+    }
+
+    function enrollmentUnavailableReason(chargerThing) {
+        if (!chargerThing || !_engine.jsonRpcClient.connected)
+            return qsTr("The charger is not connected.")
+
+        var mode = chargerThing.stateByName("accessMode")
+        if (mode && mode.value === "internal")
+            return qsTr("This charger manages RFID authorization internally.")
+
+        var availability = chargerThing.stateByName("rfidEnrollmentAvailable")
+        if (!availability || availability.value === true)
+            return ""
+
+        var pluggedIn = chargerThing.stateByName("pluggedIn")
+        if (pluggedIn && pluggedIn.value === true)
+            return qsTr("Unplug the charger before scanning an RFID tag.")
+
+        return qsTr("RFID enrollment is currently unavailable on this charger.")
     }
 
     function userCanAccessThing(username, thing) {
@@ -719,11 +747,12 @@ SettingsPageBase {
                                 height: shown ? implicitHeight : 0
                                 visible: shown
                                 progressive: false
+                                enabled: chargerThing && root.enrollmentUnavailableReason(chargerThing) === ""
                                 text: chargerThing ? chargerThing.name : model.name
                                 subText: chargerSelectionPage.showAllChargers
                                          && !root.userCanUseCharger(wizardRootPage.selectedOwnerUsername, chargerThing)
                                          ? qsTr("Not available to %1").arg(root.selectedUserLabel(wizardRootPage.selectedOwnerUsername))
-                                         : qsTr("Use this charger to scan the next tag")
+                                         : root.enrollmentUnavailableReason(chargerThing) || qsTr("Use this charger to scan the next tag")
                                 iconName: chargerThing ? app.interfacesToIcon(chargerThing.thingClass.interfaces) : "qrc:/icons/things.svg"
                                 onClicked: {
                                     if (!chargerThing)
@@ -885,12 +914,19 @@ SettingsPageBase {
                             pageStack.pop()
                         }
 
-                        function onEnrollmentCanceled(enrollmentId, thingId) {
+                        function onEnrollmentCanceled(enrollmentId, thingId, reason) {
                             if (root.uuidString(enrollmentId) !== root.uuidString(wizardRootPage.pendingEnrollmentId))
                                 return
 
                             waitForTagPage.completed = true
                             wizardRootPage.clearPendingEnrollment()
+                            if (reason === "modeChanged")
+                                root.showErrorDialog(qsTr("The scan was canceled because the charger's access mode changed."))
+                            else if (reason === "enrollmentUnavailable")
+                                root.showErrorDialog(qsTr("The scan was canceled because RFID enrollment became unavailable."))
+                            else if (reason !== "")
+                                root.showErrorDialog(qsTr("The RFID tag scan was canceled. (%1)").arg(reason))
+                            pageStack.pop()
                         }
                     }
                 }
@@ -1042,6 +1078,8 @@ SettingsPageBase {
                                        && userManager.users.contains(wizardRootPage.selectedOwnerUsername)
                                        && (modeComboBox.selectedMode !== "Quick"
                                            || !currentLimitSwitch.checked || capabilities.available)
+                                       && (wizardRootPage.selectedAddMethod !== wizardRootPage.addMethodChargerScan
+                                           || root.enrollmentUnavailableReason(_engine.thingManager.things.getThing(wizardRootPage.selectedChargerThingId)) === "")
 
                     property int pendingCommandId: -1
                     property string pendingCommandType: ""
@@ -1120,6 +1158,16 @@ SettingsPageBase {
                             wrapMode: Text.WordWrap
                             visible: wizardRootPage.selectedAddMethod === wizardRootPage.addMethodChargerScan
                             text: qsTr("The charger will store the next RFID tag it detects.")
+                        }
+
+                        Label {
+                            Layout.fillWidth: true
+                            Layout.leftMargin: Style.margins
+                            Layout.rightMargin: Style.margins
+                            wrapMode: Text.WordWrap
+                            visible: wizardRootPage.selectedAddMethod === wizardRootPage.addMethodChargerScan
+                                     && text !== ""
+                            text: root.enrollmentUnavailableReason(_engine.thingManager.things.getThing(wizardRootPage.selectedChargerThingId))
                         }
 
                         NymeaItemDelegate {

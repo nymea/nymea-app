@@ -87,3 +87,9 @@ target_include_directories(tst_networkinfo BEFORE PRIVATE
 )
 target_link_libraries(tst_networkinfo PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME tst_networkinfo COMMAND tst_networkinfo)
+
+if(TARGET nymea-app-rfid)
+    qt_add_executable(tst_rfidaccessconsumer auto/tst_rfidaccessconsumer.cpp)
+    target_link_libraries(tst_rfidaccessconsumer PRIVATE nymea-app-rfid Qt6::Test)
+    add_test(NAME tst_rfidaccessconsumer COMMAND tst_rfidaccessconsumer)
+endif()
