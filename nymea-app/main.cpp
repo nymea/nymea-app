@@ -51,6 +51,7 @@
 #include "libnymea-app-evdash.h"
 #include "libnymea-app-rfid.h"
 #include "libnymea-app-ngw.h"
+#include "libnymea-app-timekey.h"
 
 #include "stylecontroller.h"
 #include "pushnotifications.h"
@@ -163,6 +164,7 @@ int main(int argc, char *argv[])
     Nymea::EvDash::registerQmlTypes();
     Nymea::Rfid::registerQmlTypes();
     Nymea::Ngw::registerQmlTypes();
+    Nymea::Timekey::registerQmlTypes();
 
     QQmlApplicationEngine *engine = new QQmlApplicationEngine();
 
