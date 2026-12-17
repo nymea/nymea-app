@@ -58,6 +58,14 @@ The script detects the package data directory created by the current build, so
 it works for the default package and for overlay brandings with their own
 package path and package id.
 
+## Ubuntu Touch
+
+A QT6 version for Ubuntu-Touch 24.04-2.x can be build with `clickable`:
+```
+clickable build --clean --arch arm64 --config packaging/ubuntu/click/clickable-24.04-2.x.yaml
+```
+
+
 # Running the tests
 
 Required Packages:

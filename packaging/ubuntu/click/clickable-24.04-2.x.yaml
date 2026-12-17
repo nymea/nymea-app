@@ -1,0 +1,80 @@
+clickable_minimum_required: '8.10.0'
+builder: custom
+framework: ubuntu-touch-24.04-2.x
+kill: nymea-app
+skip_review: true
+ignore_review_errors: true
+
+dependencies_host:
+- ninja-build
+- qmake6
+- qt6-base-dev-tools
+- qt6-declarative-dev-tools
+- qt6-l10n-tools
+
+# UBports ships Qt 6.10 for these; Ubuntu's 6.4 packages for missing modules are ABI-incompatible.
+dependencies_target:
+- libavahi-client-dev
+- libavahi-common-dev
+- libbluetooth-dev
+- libdbus-1-dev
+- liblomiri-connectivity-qt6-dev
+- qmake6
+- qt6-5compat-dev
+- qt6-base-dev
+- qt6-base-private-dev
+- qt6-declarative-dev
+- qt6-declarative-private-dev
+- qt6-svg-dev
+- qt6-webengine-dev
+- qt6-webengine-private-dev
+- qt6-websockets-dev
+- qml6-module-qt5compat-graphicaleffects
+- qml6-module-qt-labs-folderlistmodel
+- qml6-module-qt-labs-settings
+- qml6-module-qtquick
+- qml6-module-qtquick-controls
+- qml6-module-qtquick-dialogs
+- qml6-module-qtquick-layouts
+- qml6-module-qtquick-shapes
+- qml6-module-qtquick-window
+
+# QtCharts, QtConnectivity and QtWebView are not available for UBports' Qt 6.10, so build them.
+image_setup:
+  env:
+    QT6_MODULES_VERSION: 6.10.2
+  run:
+  - cd /tmp && for m in qtcharts qtconnectivity qtwebview; do curl -sSfL https://download.qt.io/archive/qt/${QT6_MODULES_VERSION%.*}/${QT6_MODULES_VERSION}/submodules/$m-everywhere-src-${QT6_MODULES_VERSION}.tar.xz | tar xJ && cmake -S $m-everywhere-src-${QT6_MODULES_VERSION} -B $m-build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DQT_HOST_PATH=/usr -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=${ARCH_TRIPLET%%-*} -DCMAKE_LIBRARY_ARCHITECTURE=${ARCH_TRIPLET} -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TESTS=OFF && cmake --build $m-build && cmake --install $m-build || exit 1; rm -rf $m-everywhere-src-${QT6_MODULES_VERSION} $m-build; done
+
+# Clickable's qmake builder selects Qt 5 for cross-compilation; use the Qt 6 cross wrapper.
+build:
+- ${ARCH_TRIPLET}-qmake6 ${SRC_DIR}/nymea-app.pro CONFIG+=ubports
+- make -j${NUM_PROCS}
+- make INSTALL_ROOT=${INSTALL_DIR} install
+
+install_lib:
+- /usr/lib/${ARCH_TRIPLET}/libQt6Bluetooth.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6Charts.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6ChartsQml.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6Core5Compat.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6Nfc.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6OpenGLWidgets.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6QuickControls2.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6QuickControls2Impl.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6QuickControls2Material.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6QuickControls2MaterialStyleImpl.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6Svg.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6WebSockets.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6WebView.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6WebViewQuick.so.6*
+- /usr/lib/${ARCH_TRIPLET}/libQt6Widgets.so.6*
+- /usr/lib/${ARCH_TRIPLET}/liblomiri-connectivity-qt6.so.1*
+- /usr/lib/${ARCH_TRIPLET}/qt6/plugins/webview
+
+install_qml:
+- /usr/lib/${ARCH_TRIPLET}/qt6/qml/Qt5Compat/GraphicalEffects
+- /usr/lib/${ARCH_TRIPLET}/qt6/qml/Qt/labs/folderlistmodel
+- /usr/lib/${ARCH_TRIPLET}/qt6/qml/Qt/labs/settings
+- /usr/lib/${ARCH_TRIPLET}/qt6/qml/QtCharts
+- /usr/lib/${ARCH_TRIPLET}/qt6/qml/QtQuick
+- /usr/lib/${ARCH_TRIPLET}/qt6/qml/QtWebView
