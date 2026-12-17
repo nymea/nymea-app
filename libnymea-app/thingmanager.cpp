@@ -836,6 +836,7 @@ ParamType *ThingManager::unpackParamType(const QVariantMap &paramTypeMap, QObjec
     paramType->setAllowedValues(paramTypeMap.value("allowedValues").toList());
     paramType->setInputType(stringToInputType(paramTypeMap.value("inputType").toString()));
     paramType->setReadOnly(paramTypeMap.value("readOnly").toBool());
+    paramType->setStateTypeId(paramTypeMap.value("stateTypeId").toUuid());
     paramType->setUnit(stringToUnit(paramTypeMap.value("unit").toString()));
     return paramType;
 }

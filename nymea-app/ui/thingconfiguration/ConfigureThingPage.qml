@@ -36,6 +36,33 @@ SettingsPageBase {
     property Thing thing: null
     busy: d.pendingCommand != -1
 
+    function hasStateAssociation(settingType) {
+        return settingType && settingType.stateTypeId
+                && settingType.stateTypeId.toString().replace(/[{}]/g, "")
+                   !== "00000000-0000-0000-0000-000000000000"
+    }
+
+    function hasAssociatedAccessSetting() {
+        if (!root.thing || !root.thing.thingClass)
+            return false
+        for (var i = 0; i < root.thing.thingClass.settingsTypes.count; ++i) {
+            var settingType = root.thing.thingClass.settingsTypes.get(i)
+            if (settingType && (settingType.name === "accessMode" || settingType.name === "rfidOperatingMode"))
+                return true
+            if (root.hasStateAssociation(settingType)
+                    && root.thing.thingClass.stateTypes.getStateType(settingType.stateTypeId)
+                    && root.thing.thingClass.stateTypes.getStateType(settingType.stateTypeId).name === "accessMode")
+                return true
+        }
+        return false
+    }
+
+    function showActionError(error, displayMessage) {
+        var message = displayMessage || qsTr("Could not change charging access. (Error code: %1)").arg(error)
+        var popup = errorDialog.createObject(root, {text: message})
+        popup.open()
+    }
+
     header: NymeaHeader {
         text: root.thing.name
         onBackPressed: pageStack.pop()
@@ -262,23 +289,118 @@ SettingsPageBase {
     SettingsPageSectionHeader {
         text: qsTr("Settings")
         visible: root.thing.thingClass.settingsTypes.count > 0
+                 || (root.thing.stateByName("accessMode") && !root.hasAssociatedAccessSetting())
+    }
+
+    NymeaItemDelegate {
+        Layout.fillWidth: true
+        visible: root.thing.stateByName("accessMode") && !root.hasAssociatedAccessSetting()
+        text: {
+            var state = root.thing.stateByName("accessMode")
+            if (!state)
+                return ""
+            var stateType = root.thing.thingClass.stateTypes.getStateType(state.stateTypeId)
+            return stateType && stateType.possibleValues.indexOf(state.value) !== -1
+                    ? stateType.localizedValue(state.value) : state.value
+        }
+        subText: qsTr("Charging access")
+        progressive: false
     }
 
     Repeater {
         id: settingsRepeater
 
         model: root.thing.settings
-        delegate: ParamDelegate {
+        delegate: ColumnLayout {
             Layout.fillWidth: true
-            paramType: root.thing.thingClass.settingsTypes.getParamType(model.id)
-            value: root.thing.settings.get(index).value
-            writable: true
-            property bool dirty: root.thing.settings.get(index).value !== value
+            readonly property ParamType settingType: root.thing.thingClass.settingsTypes.getParamType(model.id)
+            readonly property Param settingParam: root.thing.settings.get(index)
+            readonly property State associatedState: root.hasStateAssociation(settingType)
+                                                       ? root.thing.states.getState(settingType.stateTypeId) : null
+            readonly property StateType associatedStateType: associatedState
+                                                               ? root.thing.thingClass.stateTypes.getStateType(associatedState.stateTypeId) : null
+            readonly property bool useStateControl: associatedState && associatedStateType
+                                                    && root.thing.thingClass.hasActionType(settingType.stateTypeId)
+                                                    && associatedState.possibleValues.length > 0
+            property alias rawValue: rawSetting.value
+            property int pendingActionId: -1
+            property bool dirty: !useStateControl && settingParam && settingParam.value !== rawSetting.value
             onDirtyChanged: settingsRepeater.checkDirty()
+
+            ParamDelegate {
+                id: rawSetting
+                Layout.fillWidth: true
+                visible: !useStateControl
+                paramType: settingType
+                value: settingParam ? settingParam.value : undefined
+                writable: true
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: app.margins
+                Layout.rightMargin: app.margins
+                visible: useStateControl
+
+                Label {
+                    Layout.fillWidth: true
+                    text: associatedStateType ? associatedStateType.displayName : ""
+                    wrapMode: Text.Wrap
+                }
+
+                ComboBox {
+                    id: stateComboBox
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: parent.width / 2
+                    model: {
+                        var values = associatedState ? associatedState.possibleValues : []
+                        var choices = []
+                        for (var i = 0; i < values.length; ++i)
+                            choices.push({"value": values[i], "text": associatedStateType.localizedValue(values[i])})
+                        return choices
+                    }
+                    textRole: "text"
+                    currentIndex: associatedState ? associatedState.possibleValues.indexOf(associatedState.value) : -1
+                    enabled: useStateControl && pendingActionId === -1
+                             && engine.jsonRpcClient.connected && !engine.thingManager.fetchingData
+                             && (associatedStateType.name !== "accessMode"
+                                 || (root.thing.stateByName("connected")
+                                     && root.thing.stateByName("connected").value === true
+                                     && root.thing.stateByName("pluggedIn")
+                                     && root.thing.stateByName("pluggedIn").value === false))
+                    onActivated: function(index) {
+                        if (index < 0 || !enabled)
+                            return
+                        pendingActionId = engine.thingManager.executeAction(root.thing.id, settingType.stateTypeId,
+                                                                               [{"paramTypeId": settingType.stateTypeId,
+                                                                                 "value": model[index].value}])
+                        if (pendingActionId === -1)
+                            root.showActionError(Thing.ThingErrorActionTypeNotFound, "")
+                    }
+                    Connections {
+                        target: engine.thingManager
+                        function onExecuteActionReply(commandId, thingError, displayMessage) {
+                            if (commandId !== pendingActionId)
+                                return
+                            pendingActionId = -1
+                            stateComboBox.currentIndex = associatedState.possibleValues.indexOf(associatedState.value)
+                            if (thingError !== Thing.ThingErrorNoError)
+                                root.showActionError(thingError, displayMessage)
+                        }
+                    }
+                    Connections {
+                        target: associatedState
+                        function onValueChanged() {
+                            if (pendingActionId === -1)
+                                stateComboBox.currentIndex = associatedState.possibleValues.indexOf(associatedState.value)
+                        }
+                    }
+                }
+            }
         }
         function checkDirty() {
             for (var i = 0; i < settingsRepeater.count; i++) {
-                if (settingsRepeater.itemAt(i).dirty) {
+                if (settingsRepeater.itemAt(i) && settingsRepeater.itemAt(i).dirty) {
                     dirty = true;
                     return;
                 }
@@ -303,8 +425,8 @@ SettingsPageBase {
                     continue;
                 }
                 var setting = {}
-                setting["paramTypeId"] = settingsRepeater.itemAt(i).param.paramTypeId
-                setting["value"] = settingsRepeater.itemAt(i).param.value
+                setting["paramTypeId"] = settingsRepeater.itemAt(i).settingParam.paramTypeId
+                setting["value"] = settingsRepeater.itemAt(i).rawValue
                 params.push(setting)
             }
 
