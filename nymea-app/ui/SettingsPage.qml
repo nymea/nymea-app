@@ -166,9 +166,9 @@ Page {
 
             SettingsTile {
                 Layout.fillWidth: true
-                iconSource: "qrc:/icons/key.svg"
+                iconSource: "qrc:/icons/support.svg"
                 text: qsTr("Remote support")
-                subText: qsTr("Manage a Timekey support request")
+                subText: qsTr("Start or end a remote support request")
                 visible: NymeaUtils.hasPermissionScope(engine.jsonRpcClient.permissions, UserInfo.PermissionScopeAdmin)
                          && engine.jsonRpcClient.experiences.hasOwnProperty("Timekey")
                 onClicked: pageStack.push(Qt.resolvedUrl("system/TimekeySettingsPage.qml"))

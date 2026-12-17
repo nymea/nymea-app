@@ -1,0 +1,9 @@
+TEMPLATE = app
+TARGET = tst_timekeymanager
+QT += testlib
+QT -= gui
+CONFIG += testcase console
+TIMEKEY_DIR = $$PWD/../../../experiences/timekey
+INCLUDEPATH += stubs $$TIMEKEY_DIR
+HEADERS += stubs/engine.h stubs/jsonrpc/jsonrpcclient.h $$TIMEKEY_DIR/timekeymanager.h
+SOURCES += tst_timekeymanager.cpp $$TIMEKEY_DIR/timekeymanager.cpp

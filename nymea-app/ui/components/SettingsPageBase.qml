@@ -36,6 +36,7 @@ Page {
     }
 
     default property alias content: contentColumn.data
+    property alias formFlickable: flickable
     property alias busy: busyOverlay.shown
     property alias busyText: busyOverlay.text
 

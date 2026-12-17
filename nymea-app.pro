@@ -8,10 +8,7 @@ SUBDIRS = libnymea-app experiences nymea-app
 experiences.depends = libnymea-app
 nymea-app.depends = libnymea-app experiences
 
-# withtests: {
-#     SUBDIRS += tests
-#     tests.depends = libnymea-app
-# }
+withtests: SUBDIRS += tests/auto/timekey
 
 # Building a Windows installer: see packaging/windows/README.md
 # $ call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvars64.bat"
