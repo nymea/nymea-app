@@ -1,3 +1,17 @@
+nymea-app (1.14.3) bionic; urgency=medium
+
+  [ Simon Stürz ]
+  * Add timekey experience
+  * Improve RFID tag configuration
+  * Add optional product information support
+  * EnergyView: Improve color consistancy, add view settings
+  * Network: Add networkd backend support
+
+  [ luksus42 ]
+  * Add configuration for Ubuntu Touch 24.04-2.x with Qt 6 support
+
+ -- jenkins <developer@nymea.io>  Thu, 17 Dec 2026 16:09:41 +0100
+
 nymea-app (1.14.2) bionic; urgency=medium
 
   [ Simon Stürz ]
