@@ -1,3 +1,13 @@
+nymea-app (1.14.4) bionic; urgency=medium
+
+  [ Simon Stürz ]
+  * Update translations
+  * Improve RFID tag configuration
+  * EnergyView: Improve color consistancy, add view settings
+  * Network: Add networkd backend support
+
+ -- jenkins <developer@nymea.io>  Fri, 18 Dec 2026 10:34:05 +0100
+
 nymea-app (1.14.3) bionic; urgency=medium
 
   [ Simon Stürz ]
