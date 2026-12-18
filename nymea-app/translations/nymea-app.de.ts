@@ -5102,23 +5102,23 @@ Die Versuchsdauer muss mindestens 10 ms betragen.</translation>
     <name>NetworkSettingsFilterPage</name>
     <message>
         <source>Network settings options</source>
-        <translation type="unfinished"></translation>
+        <translation>Optionen für Netzwerkeinstellungen</translation>
     </message>
     <message>
         <source>Show all network interfaces</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Netzwerkschnittstellen anzeigen</translation>
     </message>
     <message>
         <source>Loopback, bridge and unknown network interfaces are hidden otherwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Andernfalls werden Loopback-Schnittstellen, Bridges und unbekannte Netzwerkschnittstellen ausgeblendet.</translation>
     </message>
     <message>
         <source>Show dangerous options</source>
-        <translation type="unfinished"></translation>
+        <translation>Riskante Optionen anzeigen</translation>
     </message>
     <message>
         <source>Show options to disable networking or WiFi and to disconnect network interfaces</source>
-        <translation type="unfinished"></translation>
+        <translation>Optionen zum Deaktivieren des Netzwerks oder WLANs und zum Trennen von Netzwerkschnittstellen anzeigen</translation>
     </message>
 </context>
 <context>
@@ -5165,91 +5165,91 @@ Die Versuchsdauer muss mindestens 10 ms betragen.</translation>
     </message>
     <message>
         <source>NetworkManager</source>
-        <translation type="unfinished"></translation>
+        <translation>NetworkManager</translation>
     </message>
     <message>
         <source>systemd-networkd</source>
-        <translation type="unfinished"></translation>
+        <translation>systemd-networkd</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine</translation>
     </message>
     <message>
         <source>%1 (not running)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (läuft nicht)</translation>
     </message>
     <message>
         <source>Ethernet</source>
-        <translation type="unfinished"></translation>
+        <translation>Ethernet</translation>
     </message>
     <message>
         <source>WiFi</source>
-        <translation type="unfinished"></translation>
+        <translation>WLAN</translation>
     </message>
     <message>
         <source>Loopback</source>
-        <translation type="unfinished"></translation>
+        <translation>Loopback</translation>
     </message>
     <message>
         <source>Bridge</source>
-        <translation type="unfinished">Bridge</translation>
+        <translation>Bridge</translation>
     </message>
     <message>
         <source>VLAN</source>
-        <translation type="unfinished"></translation>
+        <translation>VLAN</translation>
     </message>
     <message>
         <source>TUN</source>
-        <translation type="unfinished"></translation>
+        <translation>TUN</translation>
     </message>
     <message>
         <source>TAP</source>
-        <translation type="unfinished"></translation>
+        <translation>TAP</translation>
     </message>
     <message>
         <source>Unknown type</source>
-        <translation type="unfinished"></translation>
+        <translation>Unbekannter Typ</translation>
     </message>
     <message>
         <source>Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiv</translation>
     </message>
     <message>
         <source>Down</source>
-        <translation type="unfinished"></translation>
+        <translation>Inaktiv</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation type="unfinished">Aus</translation>
+        <translation>Aus</translation>
     </message>
     <message>
         <source>No carrier</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Trägersignal</translation>
     </message>
     <message>
         <source>Dormant</source>
-        <translation type="unfinished"></translation>
+        <translation>Ruhend</translation>
     </message>
     <message>
         <source>Carrier</source>
-        <translation type="unfinished"></translation>
+        <translation>Trägersignal vorhanden</translation>
     </message>
     <message>
         <source>Degraded</source>
-        <translation type="unfinished"></translation>
+        <translation>Eingeschränkt</translation>
     </message>
     <message>
         <source>Routable</source>
-        <translation type="unfinished"></translation>
+        <translation>Routingfähig</translation>
     </message>
     <message>
         <source>Managed</source>
-        <translation type="unfinished"></translation>
+        <translation>Verwaltet</translation>
     </message>
     <message>
         <source>Configured</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfiguriert</translation>
     </message>
     <message>
         <source>Waiting for password</source>
@@ -5273,7 +5273,7 @@ Die Versuchsdauer muss mindestens 10 ms betragen.</translation>
     </message>
     <message>
         <source>Network management</source>
-        <translation type="unfinished"></translation>
+        <translation>Netzwerkverwaltung</translation>
     </message>
     <message>
         <source>Current connection state</source>
@@ -5317,19 +5317,19 @@ Die Versuchsdauer muss mindestens 10 ms betragen.</translation>
     </message>
     <message>
         <source>Network interfaces</source>
-        <translation type="unfinished"></translation>
+        <translation>Netzwerkschnittstellen</translation>
     </message>
     <message>
         <source>No network interfaces reported by the system.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das System meldet keine Netzwerkschnittstellen.</translation>
     </message>
     <message>
         <source>All network interfaces are hidden by the filter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Filter blendet alle Netzwerkschnittstellen aus.</translation>
     </message>
     <message>
         <source>No IPv4 address</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine IPv4-Adresse</translation>
     </message>
     <message>
         <source>Wired network</source>
@@ -5353,63 +5353,63 @@ Die Versuchsdauer muss mindestens 10 ms betragen.</translation>
     </message>
     <message>
         <source>This network interface is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Netzwerkschnittstelle ist nicht mehr verfügbar.</translation>
     </message>
     <message>
         <source>Configuration</source>
-        <translation type="unfinished">Einstellungen</translation>
+        <translation>Einstellungen</translation>
     </message>
     <message>
         <source>Wired connection</source>
-        <translation type="unfinished">Kabelgebundene Verbindung</translation>
+        <translation>Kabelgebundene Verbindung</translation>
     </message>
     <message>
         <source>WiFi connection</source>
-        <translation type="unfinished"></translation>
+        <translation>WLAN-Verbindung</translation>
     </message>
     <message>
         <source>Interface</source>
-        <translation type="unfinished">Schnittstelle</translation>
+        <translation>Schnittstelle</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Typ</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>MAC address</source>
-        <translation type="unfinished"></translation>
+        <translation>MAC-Adresse</translation>
     </message>
     <message>
         <source>Administrative state</source>
-        <translation type="unfinished"></translation>
+        <translation>Administrativer Status</translation>
     </message>
     <message>
         <source>Operational state</source>
-        <translation type="unfinished"></translation>
+        <translation>Betriebsstatus</translation>
     </message>
     <message>
         <source>Management</source>
-        <translation type="unfinished"></translation>
+        <translation>Verwaltung</translation>
     </message>
     <message>
         <source>IPv4 addresses</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv4-Adressen</translation>
     </message>
     <message>
         <source>No IPv4 addresses</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine IPv4-Adressen</translation>
     </message>
     <message>
         <source>IPv6 addresses</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv6-Adressen</translation>
     </message>
     <message>
         <source>No IPv6 addresses</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine IPv6-Adressen</translation>
     </message>
     <message>
         <source>Netmask %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Netzmaske %1</translation>
     </message>
     <message>
         <source>WiFi networks</source>
@@ -5688,63 +5688,63 @@ Die Versuchsdauer muss mindestens 10 ms betragen.</translation>
     <name>NfcHelper</name>
     <message>
         <source>Proprietary tag</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietärer Tag</translation>
     </message>
     <message>
         <source>NFC tag type 1</source>
-        <translation type="unfinished"></translation>
+        <translation>NFC-Tag Typ 1</translation>
     </message>
     <message>
         <source>NFC tag type 2</source>
-        <translation type="unfinished"></translation>
+        <translation>NFC-Tag Typ 2</translation>
     </message>
     <message>
         <source>NFC tag type 3</source>
-        <translation type="unfinished"></translation>
+        <translation>NFC-Tag Typ 3</translation>
     </message>
     <message>
         <source>NFC tag type 4</source>
-        <translation type="unfinished"></translation>
+        <translation>NFC-Tag Typ 4</translation>
     </message>
     <message>
         <source>NFC tag type 4A</source>
-        <translation type="unfinished"></translation>
+        <translation>NFC-Tag Typ 4A</translation>
     </message>
     <message>
         <source>NFC tag type 4B</source>
-        <translation type="unfinished"></translation>
+        <translation>NFC-Tag Typ 4B</translation>
     </message>
     <message>
         <source>MIFARE tag</source>
-        <translation type="unfinished"></translation>
+        <translation>MIFARE-Tag</translation>
     </message>
     <message>
         <source>Unknown</source>
-        <translation type="unfinished">Unbekannt</translation>
+        <translation>Unbekannt</translation>
     </message>
     <message>
         <source>NFC tag scanning is not available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Scannen von NFC-Tags ist nicht verfügbar.</translation>
     </message>
     <message>
         <source>Hold the RFID tag near the phone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Halte den RFID-Tag an das Telefon.</translation>
     </message>
     <message>
         <source>Could not start NFC tag scanning.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der NFC-Scan konnte nicht gestartet werden.</translation>
     </message>
     <message>
         <source>The RFID tag UID could not be read.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die UID des RFID-Tags konnte nicht gelesen werden.</translation>
     </message>
     <message>
         <source>NDEF</source>
-        <translation type="unfinished"></translation>
+        <translation>NDEF</translation>
     </message>
     <message>
         <source>Tag-specific</source>
-        <translation type="unfinished"></translation>
+        <translation>Tag-spezifisch</translation>
     </message>
 </context>
 <context>
@@ -6922,19 +6922,19 @@ Möchtest Du fortfahren?</translation>
     </message>
     <message>
         <source>Hold the RFID tag near this phone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Halte den RFID-Tag an dieses Telefon.</translation>
     </message>
     <message>
         <source>Hold the RFID tag near the phone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Halte den RFID-Tag an das Telefon.</translation>
     </message>
     <message>
         <source>The NFC scan is not running.</source>
-        <translation type="unfinished"></translation>
+        <translation>Es läuft kein NFC-Scan.</translation>
     </message>
     <message>
         <source>Scan again</source>
-        <translation type="unfinished"></translation>
+        <translation>Erneut scannen</translation>
     </message>
     <message>
         <source>Scan RFID tag</source>
@@ -7022,7 +7022,7 @@ Möchtest Du fortfahren?</translation>
     </message>
     <message>
         <source>Review the scanned RFID tag, name it, and configure its charging profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>Überprüfe den gescannten RFID-Tag, benenne ihn und konfiguriere sein Ladeprofil.</translation>
     </message>
     <message>
         <source>Name the RFID tag and configure its charging profile.</source>
@@ -7054,39 +7054,39 @@ Möchtest Du fortfahren?</translation>
     </message>
     <message>
         <source>UID</source>
-        <translation type="unfinished"></translation>
+        <translation>UID</translation>
     </message>
     <message>
         <source>Tag type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tag-Typ</translation>
     </message>
     <message>
         <source>Unknown</source>
-        <translation type="unfinished">Unbekannt</translation>
+        <translation>Unbekannt</translation>
     </message>
     <message>
         <source>Access methods</source>
-        <translation type="unfinished"></translation>
+        <translation>Zugriffsmethoden</translation>
     </message>
     <message>
         <source>NDEF message</source>
-        <translation type="unfinished"></translation>
+        <translation>NDEF-Nachricht</translation>
     </message>
     <message>
         <source>Available</source>
-        <translation type="unfinished"></translation>
+        <translation>Verfügbar</translation>
     </message>
     <message>
         <source>Not available</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht verfügbar</translation>
     </message>
     <message>
         <source>Maximum command length</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximale Befehlslänge</translation>
     </message>
     <message>
         <source>%1 bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Byte</translation>
     </message>
     <message>
         <source>Display name</source>
@@ -7130,7 +7130,7 @@ Möchtest Du fortfahren?</translation>
     </message>
     <message>
         <source>RFID hash copied</source>
-        <translation type="unfinished"></translation>
+        <translation>RFID-Hash kopiert</translation>
     </message>
     <message>
         <source>Unsaved RFID tag</source>
@@ -7150,27 +7150,27 @@ Möchtest Du fortfahren?</translation>
     </message>
     <message>
         <source>Basic information</source>
-        <translation type="unfinished"></translation>
+        <translation>Grundlegende Informationen</translation>
     </message>
     <message>
         <source>The charger will apply the following profile when this tag is detected on an assigned charger.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn eine zugewiesene Ladestation diesen Tag erkennt, verwendet sie das folgende Ladeprofil.</translation>
     </message>
     <message>
         <source>Eco uses available surplus energy. Quick charges as fast as the configured limits allow.</source>
-        <translation type="unfinished"></translation>
+        <translation>„Eco“ nutzt überschüssige Energie. „Schnell“ lädt so schnell, wie es die eingestellten Grenzwerte erlauben.</translation>
     </message>
     <message>
         <source>Select how many phases the charger should use. Leave this unset to let the charger decide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wähle die Anzahl der Phasen für den Ladevorgang. Lass das Feld leer, wenn die Ladestation selbst entscheiden soll.</translation>
     </message>
     <message>
         <source>RFID tag details</source>
-        <translation type="unfinished"></translation>
+        <translation>Details zum RFID-Tag</translation>
     </message>
     <message>
         <source>This tag can authorize charging on the EV chargers listed below because they are accessible to its owner.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mit diesem Tag kann der Ladevorgang an den unten aufgeführten Ladestationen freigegeben werden, da sein Besitzer Zugriff auf diese Ladestationen hat.</translation>
     </message>
 </context>
 <context>
@@ -7228,11 +7228,11 @@ Möchtest Du fortfahren?</translation>
     </message>
     <message>
         <source>only if %1 %2 %3</source>
-        <translation type="unfinished">nur wenn %1 %2 %3</translation>
+        <translation>nur wenn %1 %2 %3</translation>
     </message>
     <message>
         <source>and %1 %2 %3</source>
-        <translation type="unfinished">und %1 %2 %3</translation>
+        <translation>und %1 %2 %3</translation>
     </message>
 </context>
 <context>
@@ -7716,6 +7716,14 @@ Möchtest Du fortfahren?</translation>
     <message>
         <source>List and cofigure installed plugins</source>
         <translation>Installierte Plugins auflisten und einrichten</translation>
+    </message>
+    <message>
+        <source>Remote support</source>
+        <translation>Fernsupport</translation>
+    </message>
+    <message>
+        <source>Start or end a remote support request</source>
+        <translation>Eine Fernsupport-Anfrage starten oder beenden</translation>
     </message>
     <message>
         <source>Developer tools</source>
@@ -8660,6 +8668,148 @@ Bitte benutze diese Funktion nur, wenn Du sicher bist, dass es das ist, was Du m
     <message>
         <source>Sunday</source>
         <translation>Sonntag</translation>
+    </message>
+</context>
+<context>
+    <name>TimekeyManager</name>
+    <message>
+        <source>Timekey did not respond in time.</source>
+        <translation>Timekey hat nicht rechtzeitig geantwortet.</translation>
+    </message>
+    <message>
+        <source>The gateway connection changed.</source>
+        <translation>Die Verbindung zum Gateway hat sich geändert.</translation>
+    </message>
+    <message>
+        <source>Timekey could not prepare the request.</source>
+        <translation>Timekey konnte die Anfrage nicht vorbereiten.</translation>
+    </message>
+    <message>
+        <source>The gateway is no longer authenticated.</source>
+        <translation>Das Gateway ist nicht mehr authentifiziert.</translation>
+    </message>
+    <message>
+        <source>The gateway disconnected.</source>
+        <translation>Das Gateway hat die Verbindung getrennt.</translation>
+    </message>
+    <message>
+        <source>The gateway changed while preparing remote access.</source>
+        <translation>Während der Vorbereitung des Fernzugriffs hat sich das Gateway geändert.</translation>
+    </message>
+    <message>
+        <source>A Timekey operation is already in progress.</source>
+        <translation>Ein Timekey-Vorgang läuft bereits.</translation>
+    </message>
+    <message>
+        <source>Timekey is unavailable.</source>
+        <translation>Timekey ist nicht verfügbar.</translation>
+    </message>
+    <message>
+        <source>The contact email is too long for Timekey.</source>
+        <translation>Die Kontakt-E-Mail-Adresse ist für Timekey zu lang.</translation>
+    </message>
+    <message>
+        <source>The open Timekey request could not be identified.</source>
+        <translation>Die offene Timekey-Anfrage konnte nicht ermittelt werden.</translation>
+    </message>
+    <message>
+        <source>The support request could not be updated.</source>
+        <translation>Die Supportanfrage konnte nicht aktualisiert werden.</translation>
+    </message>
+</context>
+<context>
+    <name>TimekeySettingsPage</name>
+    <message>
+        <source>Remote support</source>
+        <translation>Fernsupport</translation>
+    </message>
+    <message>
+        <source>Waiting for a supporter</source>
+        <translation>Warten auf den Support</translation>
+    </message>
+    <message>
+        <source>Ready for a supporter</source>
+        <translation>Bereit für den Support</translation>
+    </message>
+    <message>
+        <source>Supporter connected</source>
+        <translation>Support verbunden</translation>
+    </message>
+    <message>
+        <source>Remote access is on</source>
+        <translation>Fernzugriff ist aktiviert</translation>
+    </message>
+    <message>
+        <source>The support request could not be updated.</source>
+        <translation>Die Supportanfrage konnte nicht aktualisiert werden.</translation>
+    </message>
+    <message>
+        <source>Remote access is off</source>
+        <translation>Fernzugriff ist deaktiviert</translation>
+    </message>
+    <message>
+        <source>Remote support unavailable</source>
+        <translation>Fernsupport nicht verfügbar</translation>
+    </message>
+    <message>
+        <source>Closing the support line ends remote access to this device and closes the support request.</source>
+        <translation>Wenn du die Supportverbindung schließt, wird der Fernzugriff auf dieses Gerät beendet und die Supportanfrage geschlossen.</translation>
+    </message>
+    <message>
+        <source>Starting a request opens a support line to this device so the manufacturer’s support team can connect and help you.</source>
+        <translation>Wenn du eine Anfrage startest, kann sich das Supportteam des Herstellers mit diesem Gerät verbinden und dir helfen.</translation>
+    </message>
+    <message>
+        <source>Check your connection to the gateway and try again.</source>
+        <translation>Überprüfe deine Verbindung zum Gateway und versuche es erneut.</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Erneut versuchen</translation>
+    </message>
+    <message>
+        <source>Your name</source>
+        <translation>Dein Name</translation>
+    </message>
+    <message>
+        <source>Email address</source>
+        <translation>E-Mail-Adresse</translation>
+    </message>
+    <message>
+        <source>Please enter a valid email address.</source>
+        <translation>Bitte gib eine gültige E-Mail-Adresse ein.</translation>
+    </message>
+    <message>
+        <source>Describe the problem</source>
+        <translation>Beschreibe das Problem</translation>
+    </message>
+    <message>
+        <source>Please shorten the description to 500 characters or fewer.</source>
+        <translation>Bitte kürze die Beschreibung auf höchstens 500 Zeichen.</translation>
+    </message>
+    <message>
+        <source>Start support request</source>
+        <translation>Supportanfrage starten</translation>
+    </message>
+    <message>
+        <source>Request ID</source>
+        <translation>Anfrage-ID</translation>
+    </message>
+    <message>
+        <source>Copy request ID</source>
+        <translation>Anfrage-ID kopieren</translation>
+    </message>
+    <message>
+        <source>ID copied to clipboard</source>
+        <translation>ID in die Zwischenablage kopiert</translation>
+    </message>
+    <message>
+        <source>Expires: %1</source>
+        <translation>Läuft ab: %1</translation>
+    </message>
+    <message>
+        <source>Close support line</source>
+        <translation>Supportverbindung schließen</translation>
     </message>
 </context>
 <context>
